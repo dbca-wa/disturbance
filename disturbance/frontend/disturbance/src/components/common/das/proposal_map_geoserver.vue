@@ -1033,7 +1033,7 @@
         mounted: function() {
             let vm = this;
             vm.initMap()
-            vm.fetchProposals()
+            // vm.fetchProposals()
             vm.setBaseLayer('osm')
             vm.set_mode('layer')
             vm.addOptionalLayers()
