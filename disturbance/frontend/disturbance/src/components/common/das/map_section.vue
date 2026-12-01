@@ -395,13 +395,35 @@
                                 }
                             );
 
-                            const res = await response.json();
+                            // Get the Content-Type header from the response.
+                            const contentType = response.headers.get('content-type') || '';
+                            // Validate if the response is JSON or not.
+                            if (!contentType.toLowerCase().includes('json')) {
+                                throw new Error(
+                                    `Prefill returned an unexpected response (HTTP ${response.status}).`
+                                );
+                            }
+                            // Check for HTTP error status codes
+                            if (!response.ok) {
+                                const errorText = await helpers.parseError(response);
+                                throw new Error(`Prefill request failed (HTTP ${response.status}): ${errorText}`);
+                            }
+                            let res;
+                            try {
+                                // Parse the response body as JSON.
+                                res = await response.json();
+                            } catch (error) {
+                                // Re-throw non-JSON parsing errors and handle JSON parsing errors separately
+                                if (!(error instanceof SyntaxError)) {
+                                    throw error;
+                                }
+                                // Handle invalid JSON with a clear error message.
+                                throw new Error(
+                                    `Prefill returned invalid JSON (HTTP ${response.status}).`
+                                );
+                            }
                             swal.hideLoading();
                             swal.close();
-                            if (!response.ok) {
-                                const errorText = await res;
-                                throw new Error(errorText);
-                            }
                             let resp_proposal = null;
                             resp_proposal = res.proposal;
                             vm.$emit('refreshFromResponseProposal', resp_proposal);
@@ -421,11 +443,12 @@
                             });
 
                         } catch (err) {
-                            console.log(err);
+                            console.error('Prefill request error', err);
                             vm.showError = true;
                             //vm.errorString = helpers.apiVueResourceError(err);
                             vm.errorString = err.message || 'An error occurred while pre-filling the proposal';
                             swal.hideLoading();
+                            swal.close();
                         }
                         
                     }

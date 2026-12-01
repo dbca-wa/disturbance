@@ -219,7 +219,6 @@
     export default {
         name: 'MapDashboard',
         data: function(){
-
             return {
                 // AT the moment (specify the path) this works but not ideal, need to find a way to load images from assets folder
                 // satelliteIconUrl: '/static/disturbance_vue/src/satellite_icon.jpg',
@@ -287,21 +286,28 @@
                 proposal_submitters: [],
                 proposal_applicants: [],
                 proposal_status: [],
+                internalUnderReviewStatuses: [
+                    'with_assessor',
+                    'with_referral',
+                    'with_assessor_requirements',
+                    'with_approver',
+                ],
                 external_status:[
-                    {value: 'draft', name: 'Draft'},
+                    // {value: 'draft', name: 'Draft'},
                     {value: 'with_assessor', name: 'Under Review'},
                     {value: 'approved', name: 'Approved'},
-                    {value: 'declined', name: 'Declined'},
+                    // {value: 'declined', name: 'Declined'},
                 ],
                 internal_status:[
-                    {value: 'draft', name: 'Draft'},
-                    {value: 'with_assessor', name: 'With Assessor'},
-                    {value: 'with_referral', name: 'With Referral'},
-                    {value: 'with_assessor_requirements', name: 'With Assessor (Requirements)'},
-                    {value: 'with_approver', name: 'With Approver'},
+                    // {value: 'draft', name: 'Draft'},
+                    // {value: 'with_assessor', name: 'With Assessor'},
+                    // {value: 'with_referral', name: 'With Referral'},
+                    // {value: 'with_assessor_requirements', name: 'With Assessor (Requirements)'},
+                    // {value: 'with_approver', name: 'With Approver'},
+                    {value: 'under_review', name: 'Under Review'},
                     {value: 'approved', name: 'Approved'},
-                    {value: 'declined', name: 'Declined'},
-                    {value: 'discarded', name: 'Discarded'},
+                    // {value: 'declined', name: 'Declined'},
+                    // {value: 'discarded', name: 'Discarded'},
                 ],
                 // satelliteIcon,
                 // mapIcon,
@@ -400,7 +406,10 @@
                         this.filteredProposals = [...this.filteredProposals.filter(proposal => proposal.customer_status == this.filterProposalStatus)]
                     }
                     else{
-                        this.filteredProposals = [...this.filteredProposals.filter(proposal => proposal.processing_status == this.filterProposalStatus)]
+                        // this.filteredProposals = [...this.filteredProposals.filter(proposal => proposal.processing_status == this.filterProposalStatus)]
+                        const statuses = this.filterProposalStatus === 'under_review'
+                            ? this.internalUnderReviewStatuses : [this.filterProposalStatus];
+                        this.filteredProposals = [...this.filteredProposals.filter(proposal => statuses.includes(proposal.processing_status))]
                     }
                 }
                 if ('' != this.filterProposalLodgedFrom) {
@@ -505,7 +514,14 @@
                 let filter_kwargs = {}
 		if (vm.filterProposalRegion != 'All')        { filter_kwargs['region_id'] = vm.filterProposalRegion; }
 		if (vm.filterProposalActivity != 'All')      { filter_kwargs['activity'] = vm.filterProposalActivity; }
-		if (vm.filterProposalStatus != 'All')        { filter_kwargs['processing_status'] = vm.filterProposalStatus; }
+		// if (vm.filterProposalStatus != 'All')        { filter_kwargs['processing_status'] = vm.filterProposalStatus; }
+		if (vm.filterProposalStatus != 'All') {
+                    if (!vm.is_external && vm.filterProposalStatus === 'under_review') {
+                        filter_kwargs['processing_status__in'] = vm.internalUnderReviewStatuses;
+                    } else {
+                        filter_kwargs['processing_status'] = vm.filterProposalStatus;
+                    }
+                }
 		if (vm.filterProposalApplicant != 'All')     { filter_kwargs['applicant_id'] = vm.filterProposalApplicant; }
 		if (vm.filterProposalSubmitter != 'All')     { filter_kwargs['submitter__email'] = vm.filterProposalSubmitter; }
 		if (vm.filterProposalApplicationType!='All') { filter_kwargs['application_type__name'] = vm.filterProposalApplicationType; }

@@ -3264,7 +3264,10 @@ class DASMapFilterViewSet(viewsets.ReadOnlyModelViewSet):
         #     queryset = self.get_queryset()
         #     cache.set(cache_key, queryset, settings.CACHE_TIMEOUT_2_HOURS)
         # logger.debug(f"{cache_key}:{queryset}")
-        queryset = self.get_queryset()
+
+        exclude_processing_status = ['draft','declined','discarded']
+        # Exclude proposals with certain processing statuses from the queryset as per requested criteria (bug=19228)
+        queryset = self.get_queryset().exclude(processing_status__in=exclude_processing_status)
         search_text = request.GET.get('search[value]', '')
         total_count = queryset.count()
         def get_choice(status, choices=Proposal.PROCESSING_STATUS_CHOICES):
