@@ -3059,7 +3059,7 @@ def clone_proposal_with_status_reset(proposal):
 
                 proposal.save(no_revision=True)
 
-                # Committed FileFields are validated on save, so copy their files first.
+                # Copy stored attachments without applying today's upload policy.
                 source_dir = os.path.join(private_storage.location, f'proposals/{original_proposal_id}')
                 dest_dir = os.path.join(private_storage.location, f'proposals/{proposal.id}')
                 # Copy file contents only. shutil.copytree() also calls copystat() on
@@ -3080,7 +3080,7 @@ def clone_proposal_with_status_reset(proposal):
                     #proposal_document._file.name = u'proposals/{}/documents/{}'.format(proposal.id, proposal_document.name)
                     proposal_document._file.name = u'proposals/{}/documents/{}'.format(proposal.id, proposal_document.filename)
                     proposal_document.can_delete = True
-                    proposal_document.save()
+                    proposal_document.save(skip_file_validation=True)
 
                 for proposal_map_document in ProposalMapDocument.objects.filter(proposal=original_proposal_id):
                     proposal_map_document.proposal = proposal
@@ -3089,7 +3089,7 @@ def clone_proposal_with_status_reset(proposal):
                     proposal_map_document._file.name = u'proposals/{}/documents/map_docs/{}'.format(proposal.id, proposal_map_document.filename)
                     proposal_map_document.input_name = u'proposal_{}_map_doc'.format(proposal.id)
                     proposal_map_document.can_delete = True
-                    proposal_map_document.save()
+                    proposal_map_document.save(skip_file_validation=True)
 
                 return proposal
             except:
