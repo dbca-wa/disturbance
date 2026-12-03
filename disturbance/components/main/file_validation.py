@@ -318,6 +318,8 @@ class SanitiseFileMixin:
 
     New uploads use a model-prefixed UUID filename with the original extension.
     Files already committed to storage retain their paths on subsequent saves.
+    Internal cloning may use save(skip_file_validation=True) for committed files;
+    new uploads are always validated, even when this flag is supplied.
     """
 
     sanitise_file_field = "_file"
@@ -349,8 +351,10 @@ class SanitiseFileMixin:
         return f"{self._meta.model_name}_{uuid.uuid4().hex}{extension}"
 
     def save(self, *args, **kwargs):
-        self._validate_sanitised_file()
+        skip_file_validation = kwargs.pop("skip_file_validation", False)
         file_field = getattr(self, self.sanitise_file_field, None)
+        if not (skip_file_validation and file_field and file_field._committed):
+            self._validate_sanitised_file()
         if file_field and not file_field._committed:
             file_field.name = self.get_sanitised_filename(file_field.name)
         super().save(*args, **kwargs)
