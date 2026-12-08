@@ -275,7 +275,8 @@
                             // check if the layer name is 'DISTURBANCE_WA' to set it as default visible layer
                             const layerName = (layers[i].layer_full_name || '').toUpperCase()
                             // boolean to determine if the layer should be visible by default
-                            const isDefaultVisibleLayer = layerName.includes('DISTURBANCE_WA') || layerName === 'DISTURBANCE_WA'
+                            const defaultVisibleLayer = env['Proposal_Map_Geoserver_Layer'] || 'DISTURBANCE_WA'
+                            const isDefaultVisibleLayer = layerName.includes(defaultVisibleLayer) || layerName === defaultVisibleLayer
 
                             let l = new TileWMS({
                                 // url: env['kmi_server_url'] + '/geoserver/' + layers[i].layer_group_name + '/wms',
@@ -546,7 +547,7 @@
 
                 vm.map.addOverlay(vm.overlay)
 
-                vm.map.on('singleclick', function(evt){
+                /*vm.map.on('singleclick', function(evt){
                     if (vm.mode === 'layer'){
                         let feature = vm.map.forEachFeatureAtPixel(evt.pixel, function(feature) {
                             return feature;
@@ -650,7 +651,7 @@
                             }
                         }
                     } 
-                })
+                })*/
                 vm.map.on('pointermove', function(e) {
                     if (e.dragging) return;
                     let pixel = vm.map.getEventPixel(e.originalEvent);
