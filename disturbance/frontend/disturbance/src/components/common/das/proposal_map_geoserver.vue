@@ -89,7 +89,7 @@
     import 'ol-layerswitcher/dist/ol-layerswitcher.css'
     import Map from 'ol/Map';
     import View from 'ol/View';
-    import formatWKT  from 'ol/format/WKT';
+    // import formatWKT  from 'ol/format/WKT';
     import TileLayer from 'ol/layer/Tile';
     import TileWMS from 'ol/source/TileWMS';
     import WMTS from 'ol/source/WMTS';
@@ -102,7 +102,7 @@
     import { Point } from 'ol/geom';
     import GeoJSON from 'ol/format/GeoJSON';
     import Overlay from 'ol/Overlay';
-    import { zoomToCoordinates } from '@/components/common/apiary/site_colours.js'
+    // import { zoomToCoordinates } from '@/components/common/apiary/site_colours.js'
     import Cluster from 'ol/source/Cluster';
     import { api_endpoints, helpers } from '@/utils/hooks'
     import {getCenter} from 'ol/extent'
@@ -446,7 +446,7 @@
                 })
 
                 let styleCache = {}
-                let sameFeature=false;
+                // let sameFeature=false;
                 var zoomedInStyle = new Style({
                     stroke: new Stroke({
                         color: 'orange',
