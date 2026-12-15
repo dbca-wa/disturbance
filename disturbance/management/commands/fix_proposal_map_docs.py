@@ -3,6 +3,7 @@ import logging
 import os
 
 from django.core.management.base import BaseCommand, CommandError
+from django.utils import timezone
 
 from disturbance.components.proposals.models import ProposalMapDocument
 
@@ -26,11 +27,14 @@ class Command(BaseCommand):
         documents = ProposalMapDocument.objects.filter(
             proposal__previous_application__isnull=False,
             hidden=False,
-            uploaded_date__lt=datetime.datetime(2026, 11, 18),
+            uploaded_date__lt=timezone.make_aware(
+                datetime.datetime(2026, 11, 18), timezone.get_default_timezone()
+            ),
         ).order_by("proposal_id", "pk")
 
         processed_count = 0
         updated_count = 0
+        dry_run_count = 0
         error_count = 0
 
         logger.info("Starting ProposalMapDocument filename fix (dry run: %s)", dry_run)
@@ -56,6 +60,8 @@ class Command(BaseCommand):
                                     document._file.name = new_path
                                     document.save(update_fields=['_file'])
                                     updated_count += 1
+                                else:
+                                    dry_run_count += 1
 
                                 logger.info(
                                     "%s doc. %s (prop. %s) : %s -> %s",
