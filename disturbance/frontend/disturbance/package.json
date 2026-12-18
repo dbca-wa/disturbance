@@ -77,7 +77,8 @@
     "not ie <= 8"
   ],
   "overrides": {
-    "minimatch": "^11.0.4"
+    "minimatch": "^11.0.4",
+    "css-what": "^8.1.0"
   },
   "allowScripts": {
     "es5-ext@0.10.64": true
