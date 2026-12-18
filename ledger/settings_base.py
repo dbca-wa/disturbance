@@ -75,7 +75,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     #'dbca_utils.middleware.SSOLoginMiddleware',
-    # 'dbca_utils.middleware.SSOLoginMiddleware',
+    'dbca_utils.middleware.SSOLoginMiddleware',
     'wagov_utils.components.middleware.auth2_session_middleware.SSOLoginSessionMiddleware',
     # 'dpaw_utils.middleware.AuditMiddleware',  # Sets model creator/modifier field values.
     # 'ledger.basket.middleware.BasketMiddleware',

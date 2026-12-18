@@ -169,7 +169,7 @@ CRISPY_TEMPLATE_PACK = 'bootstrap3'
 MIDDLEWARE = ['csp.middleware.CSPMiddleware'] + MIDDLEWARE + [
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'disturbance.middleware.DomainDetectMiddleware',
-    'disturbance.middleware.MemoryTrackingMiddleware',
+    # 'disturbance.middleware.MemoryTrackingMiddleware',
     # 'corsheaders.middleware.CorsMiddleware',
 ]
 
