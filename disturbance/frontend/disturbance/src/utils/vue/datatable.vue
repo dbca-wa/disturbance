@@ -119,7 +119,7 @@ export default {
                             if (xhr.status === 401 || xhr.status === 403) {
                                 setTimeout(() => {
                                     window.location.href =
-                                        '/?next=' +
+                                        '/login/?next=' +
                                         encodeURIComponent(
                                             window.location.pathname
                                         );
