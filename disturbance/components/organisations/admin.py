@@ -36,4 +36,8 @@ class OrganisationAccessGroupAdmin(admin.ModelAdmin):
     def has_delete_permission(self, request, obj=None):
         return False 
 
+# @admin.register(models.OrganisationContact)
+# class OrganisationContactAdmin(admin.ModelAdmin):
+#     list_display = ['id','organisation','first_name','last_name','is_admin','user_role','user_status',]
+
 
