@@ -105,7 +105,7 @@ window.fetch = ((orig) => {
             (response.status === 403 && isApi)
         ) {
             window.location.href =
-                '/?next=' +
+                '/login/?next=' +
                 encodeURIComponent(
                     window.location.pathname +
                         window.location.search +
