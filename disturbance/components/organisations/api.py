@@ -1167,9 +1167,11 @@ class OrganisationContactViewSet(viewsets.GenericViewSet, mixins.RetrieveModelMi
     def destroy(self, request, *args, **kwargs):
         """ delete an Organisation contact """
         num_admins = self.get_object().organisation.contacts.filter(is_admin=True).count()
-        org_contact =  self.get_object().organisation.contacts.get(id=kwargs['pk'])
+        org_contact =  self.get_object()
         if num_admins == 1 and org_contact.is_admin:
             raise serializers.ValidationError('Cannot delete the last Organisation Admin')
+        if org_contact.user_status != 'contact_form':
+            raise serializers.ValidationError('Can only delete contacts that were added via Organisation Contact Details form')
         return super(OrganisationContactViewSet, self).destroy(request, *args, **kwargs)
 
     def create(self, request, *args, **kwargs):
