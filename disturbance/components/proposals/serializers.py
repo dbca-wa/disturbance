@@ -418,6 +418,7 @@ class InternalProposalSerializer(BaseProposalSerializer):
     # region_name=serializers.CharField(source='region.name', read_only=True)
     # district_name=serializers.CharField(source='district.name', read_only=True)
     approval_expiry_date= serializers.SerializerMethodField()
+    approval_status = serializers.SerializerMethodField()
     
     class Meta:
         model = Proposal
@@ -496,6 +497,7 @@ class InternalProposalSerializer(BaseProposalSerializer):
                 'district_name',
                 'draft_assessor_mode',
                 'approval_expiry_date',
+                'approval_status',
                 )
         read_only_fields=('documents','requirements','gis_info',)
 
@@ -578,6 +580,11 @@ class InternalProposalSerializer(BaseProposalSerializer):
         if obj.approval:
             return obj.approval.expiry_date
         return None
+
+    def get_approval_status(self,obj):
+            if obj.approval:
+                return obj.approval.status
+            return None
 
 
 class ReferralProposalSerializer(InternalProposalSerializer):
