@@ -383,47 +383,48 @@ export default {
 
 
 
-
-            contacts_headers:["Name","Phone","Mobile","Fax","Email","Action"],
-            contacts_options:{
-                language: {
-                    processing: constants.DATATABLE_PROCESSING_HTML,
-                },
-                responsive: true,
-                ajax: {
-                    "url": helpers.add_endpoint_json(api_endpoints.organisations,vm.$route.params.org_id+'/contacts'),
-                    "dataSrc": ''
-                },
-                columns: [
-                    {
-                        mRender:function (data,type,full) {
-                            if(full.is_admin) {
-                                return full.first_name + " " + full.last_name + " (Admin)";
-                            } else {
-                                return full.first_name + " " + full.last_name;
-                            }
-                        },
-                        defaultContent: '',
-                    },
-                    {data:'phone_number'},
-                    {data:'mobile_number'},
-                    {data:'fax_number'},
-                    {data:'email'},
-                    {
-                        mRender:function (data,type,full) {
-                            let links = '';
-                            if(!full.is_admin) {
-                                let name = full.first_name + ' ' + full.last_name;
-                                links +=  `<a data-email='${full.email}' data-name='${name}' data-id='${full.id}' class="remove-contact">Remove</a><br/>`;
-                            }
-                            links +=  `<a data-email-edit='${full.email}' data-name-edit='${name}' data-edit-id='${full.id}' class="edit-contact">Edit</a><br/>`;
-                            return links;
-                        },
-                        defaultContent: '',
-                    }
-                  ],
-                  processing: true
-            },
+            // not used
+            // contacts_headers:["Name","Phone","Mobile","Fax","Email","Action"],
+            // contacts_options:{
+            //     language: {
+            //         processing: constants.DATATABLE_PROCESSING_HTML,
+            //     },
+            //     responsive: true,
+            //     ajax: {
+            //         "url": helpers.add_endpoint_json(api_endpoints.organisations,vm.$route.params.org_id+'/contacts'),
+            //         "dataSrc": ''
+            //     },
+            //     columns: [
+            //         {
+            //             mRender:function (data,type,full) {
+            //                 if(full.is_admin) {
+            //                     return full.first_name + " " + full.last_name + " (Admin)";
+            //                 } else {
+            //                     return full.first_name + " " + full.last_name;
+            //                 }
+            //             },
+            //             defaultContent: '',
+            //         },
+            //         {data:'phone_number'},
+            //         {data:'mobile_number'},
+            //         {data:'fax_number'},
+            //         {data:'email'},
+            //         {
+            //             mRender:function (data,type,full) {
+            //                 let links = '';
+            //                 if(!full.is_admin) {
+            //                     let name = full.first_name + ' ' + full.last_name;
+            //                     links +=  `<a data-email='${full.email}' data-name='${name}' data-id='${full.id}' class="remove-contact">Remove</a><br/>`;
+            //                 }
+            //                 links +=  `<a data-email-edit='${full.email}' data-name-edit='${name}' data-edit-id='${full.id}' class="edit-contact">Edit</a><br/>`;
+            //                 return links;
+            //             },
+            //             defaultContent: '',
+            //         }
+            //       ],
+            //       processing: true
+            // },
+            //----------------------------------------
             contacts_headers_ref:["Name","Role","Email","Status","Action"],
             contacts_options_ref:{
                language: {

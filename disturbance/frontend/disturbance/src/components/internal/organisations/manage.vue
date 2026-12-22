@@ -1222,9 +1222,7 @@ export default {
                     'Content-Type': 'application/json'
                 }
             }).then(async (response) => {
-                if (!response.ok) {
-                    throw new Error(`Contact Deletetion Failed: ${response.status}`);
-                }
+                if (!response.ok) { return response.json().then(err => { throw err }); }
                 swal.fire({
                     title:'Contact Deleted', 
                     text:'The contact was successfully deleted',
@@ -1236,19 +1234,9 @@ export default {
                 vm.$refs.contacts_datatable.vmDataTable.ajax.reload();
             }).catch((error) => {
                 console.log(error);
-                let errorMessage = 'The contact could not be deleted because of the following error: [';
-
-                if (error && typeof error === 'object') {
-                    errorMessage += JSON.stringify(error);
-                } else {
-                    errorMessage += error;
-                }
-
-                errorMessage += ']';
-
                 swal.fire({
                     title:'Contact Deletion Failed',
-                    text:errorMessage,
+                    text:helpers.formatFetchError(error),
                     icon:'error',
                     customClass: {
                         confirmButton: 'btn btn-primary',
