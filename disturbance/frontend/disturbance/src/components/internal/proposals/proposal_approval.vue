@@ -1,16 +1,23 @@
 <template id="proposal_approval">
     <div>
         <template v-if="isFinalised">
-            <div class="col-md-12 alert alert-success" v-if="proposal.processing_status == 'Approved'">
-                <div v-if="proposal.proposal_apiary">
-                    <p>The licence has been issued and has been emailed to {{proposal.applicant.name}}</p>
-                    <p>Expiry date: {{approvalExpiryDate}}</p>
-                    <p>Licence: <a target="_blank" :href="proposal.permit">licence.pdf</a></p>
-                </div>
-                <div v-else>
-                    <p>The approval has been issued and has been emailed to {{proposal.applicant.name}}</p>
-                    <p>Expiry date: {{approvalExpiryDate}}</p>
+            <div v-if="proposal.processing_status == 'Approved'">
+                <div class="col-md-12 alert alert-danger" v-if="proposal.approval_status == 'expired'">
+                    <p>The approval was issued and emailed to {{proposal.applicant.name}}</p>
+                    <p>Expiry date: {{approvalExpiryDate}} (expired)</p>
                     <p>Permit: <a target="_blank" :href="proposal.permit">approval.pdf</a></p>
+                </div>
+                <div class="col-md-12 alert alert-success" v-else>
+                    <div v-if="proposal.proposal_apiary">
+                        <p>The licence has been issued and has been emailed to {{proposal.applicant.name}}</p>
+                        <p>Expiry date: {{approvalExpiryDate}}</p>
+                        <p>Licence: <a target="_blank" :href="proposal.permit">licence.pdf</a></p>
+                    </div>
+                    <div v-else>
+                        <p>The approval has been issued and has been emailed to {{proposal.applicant.name}}</p>
+                        <p>Expiry date: {{approvalExpiryDate}}</p>
+                        <p>Permit: <a target="_blank" :href="proposal.permit">approval.pdf</a></p>
+                    </div>
                 </div>
             </div>
             <div v-else class="col-md-12 alert alert-warning">
